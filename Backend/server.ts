@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import connectDB from "./src/config/db";
 import authRoutes from "./src/routes/authRoutes";
 import userRoutes from "./src/routes/userRoutes";
+import leaveRoutes from "./src/routes/leaveRoutes";
 
 dotenv.config();
 connectDB();
@@ -22,6 +23,7 @@ app.get("/health", (req: Request, res: Response) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/employee", userRoutes);
+app.use("/api/leave", leaveRoutes);
 
 app.listen(PORT, () => {
   console.log("port " + process.env.PORT);
