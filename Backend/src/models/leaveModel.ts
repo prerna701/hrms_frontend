@@ -5,6 +5,7 @@ export interface Leave extends Document {
     leaveType: "Casual" | "Sick" | "Bereavement" | "Festival";
     startDate: Date;
     endDate: Date;
+    numberOfDays: number;
     reason?: string;
     status: "Pending" | "Approved" | "Rejected";
     createdAt: Date;
@@ -30,6 +31,10 @@ const LeaveSchema: Schema = new Schema({
     },
     endDate: {
         type: Date,
+        required: true,
+    },
+    numberOfDays: {
+        type: Number,
         required: true,
     },
     reason: {
