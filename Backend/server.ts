@@ -1,6 +1,7 @@
 import express, { Request, Response } from "express";
 import dotenv from "dotenv";
 import connectDB from "./src/config/db";
+import authRoutes from "./src/routes/authRoutes";
 
 dotenv.config();
 connectDB();
@@ -17,6 +18,8 @@ app.get("/health", (req: Request, res: Response) => {
     time: new Date().toLocaleTimeString("en-US"),
   });
 });
+
+app.use("/api/auth", authRoutes)
 
 app.listen(PORT, () => {
   console.log("port " + process.env.PORT);
