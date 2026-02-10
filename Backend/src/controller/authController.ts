@@ -54,22 +54,17 @@ const registerUser = async (req: Request, res: Response) => {
         location,
         phoneNumber,
         profilePic,
+        isApproved: false,
     });
 
     if (user) {
         return res.status(201).json({
+            message: "Registration successful. Please wait for Admin approval.",
             _id: user._id,
             name: user.name,
             email: user.email,
             role: user.role,
-            department: user.department,
-            designation: user.designation,
-            joiningDate: user.joiningDate,
-            location: user.location,
-            phoneNumber: user.phoneNumber,
-            profilePic: user.profilePic,
-            leaveBalance: user.leaveBalance,
-            token: generateToken(user._id.toString(), user.role),
+            isApproved: user.isApproved,
         });
     } else {
         return res.status(400).json({ message: "invalid user data" });
@@ -85,17 +80,15 @@ const loginUser = async (req: Request, res: Response) => {
 
     const user = await User.findOne({ email });
     if (user && (await bcrypt.compare(password, user.password))) {
+        if (user.isApproved === false) {
+            return res.status(403).json({ message: "Your account is pending approval by an Admin." });
+        }
         return res.status(200).json({
             _id: user._id,
             name: user.name,
             email: user.email,
             role: user.role,
-            department: user.department,
-            designation: user.designation,
-            joiningDate: user.joiningDate,
-            location: user.location,
-            phoneNumber: user.phoneNumber,
-            leaveBalance: user.leaveBalance,
+            isApproved: user.isApproved,
             token: generateToken(user._id.toString(), user.role),
         });
     } else {

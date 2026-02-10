@@ -17,6 +17,7 @@ export interface User extends Document {
         bereavement: number;
         festival: number;
     };
+    isApproved: boolean;
     createdAt: Date;
     updatedAt: Date;
 }
@@ -83,6 +84,9 @@ const UserSchema: Schema = new Schema({
             type: Number,
             default: 10,
         },
+    },
+    isApproved: {
+        type: Boolean,
     },
     createdAt: {
         type: Date,

@@ -62,6 +62,7 @@ const createUser = async (req: Request, res: Response) => {
             phoneNumber,
             profilePic,
             role: role || "Employee",
+            isApproved: true,
         });
 
         res.status(201).json({
@@ -69,6 +70,7 @@ const createUser = async (req: Request, res: Response) => {
             name: user.name,
             email: user.email,
             role: user.role,
+            isApproved: user.isApproved,
             department: user.department,
             designation: user.designation,
             profilePic: user.profilePic,
@@ -95,6 +97,7 @@ const updateUser = async (req: Request, res: Response) => {
         user.role = req.body.role || user.role;
         user.location = req.body.location || user.location;
         user.phoneNumber = req.body.phoneNumber || user.phoneNumber;
+        user.isApproved = req.body.isApproved !== undefined ? req.body.isApproved : user.isApproved;
 
         if ((req as any).file) {
             user.profilePic = (req as any).file.path;
@@ -112,6 +115,7 @@ const updateUser = async (req: Request, res: Response) => {
             name: updatedUser.name,
             email: updatedUser.email,
             role: updatedUser.role,
+            isApproved: updatedUser.isApproved,
             department: updatedUser.department,
             designation: updatedUser.designation,
             profilePic: updatedUser.profilePic,
@@ -139,4 +143,31 @@ const deleteUser = async (req: Request, res: Response) => {
     }
 };
 
-export { getAllUsers, getUserProfile, createUser, updateUser, deleteUser };
+const approveEmployee = async (req: Request, res: Response) => {
+    try {
+        const user = await User.findById(req.params.id);
+
+        if (user) {
+            user.isApproved = true;
+            await user.save();
+            res.status(200).json({ message: "Employee approved successfully" });
+        } else {
+            res.status(404).json({ message: "Employee not found" });
+        }
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: "Server Error" });
+    }
+};
+
+const getPendingApprovals = async (req: Request, res: Response) => {
+    try {
+        const users = await User.find({ isApproved: false }).select("-password");
+        res.status(200).json(users);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: "Server Error" });
+    }
+};
+
+export { getAllUsers, getUserProfile, createUser, updateUser, deleteUser, approveEmployee, getPendingApprovals };
