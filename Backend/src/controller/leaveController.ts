@@ -58,7 +58,10 @@ const applyLeave = async (req: Request, res: Response) => {
             endDate: end,
             numberOfDays,
             reason,
+            status: "Pending"
         });
+
+        console.log("Leave created:", leave);
 
         res.status(201).json(leave);
     } catch (error) {
@@ -79,7 +82,7 @@ const getMyLeaves = async (req: Request, res: Response) => {
 
 const getAllLeaves = async (req: Request, res: Response) => {
     try {
-        const leaves = await Leave.find({}).populate("employeeId", "name email department designation").sort({ createdAt: -1 });
+        const leaves = await Leave.find({}).populate("employeeId", "name email department designation profilePic").sort({ createdAt: -1 });
         res.status(200).json(leaves);
     } catch (error) {
         console.error(error);

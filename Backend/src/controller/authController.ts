@@ -89,6 +89,7 @@ const loginUser = async (req: Request, res: Response) => {
             email: user.email,
             role: user.role,
             isApproved: user.isApproved,
+            profilePic: user.profilePic,
             token: generateToken(user._id.toString(), user.role),
         });
     } else {
